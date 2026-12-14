@@ -18,26 +18,24 @@
   --line: color-mix(in srgb, var(--brown) 21%, var(--paper));
   --olive-wash: color-mix(in srgb, var(--olive-light) 17%, var(--paper));
   --font: "Hero Light", "Quicksand", "Century Gothic", sans-serif;
-  --header-space: 92px;
-  --footer-space: calc(86px + env(safe-area-inset-bottom));
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 
-html {
-  scroll-behavior: smooth;
-  scroll-padding-top: var(--header-space);
-  scroll-padding-bottom: var(--footer-space);
-}
+html { scroll-behavior: smooth; }
 
 body {
   margin: 0;
-  padding-bottom: var(--footer-space);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--paper);
   color: var(--brown);
   font: 500 1rem/1.65 var(--font);
   -webkit-font-smoothing: antialiased;
 }
+
+main { flex: 1; }
 
 img { display: block; max-width: 100%; }
 a { color: inherit; }
@@ -68,9 +66,6 @@ section[id] { scroll-margin-top: 1.75rem; }
 }
 
 .site-header {
-  position: sticky;
-  top: 0;
-  z-index: 2;
   background: var(--paper);
   border-bottom: 1px solid var(--line);
 }
@@ -274,7 +269,7 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
   margin-bottom: clamp(22px, 3.2vw, 36px);
 }
 
-.section-intro h2, .about h2, .faq h2, .contact h2 { margin-top: 11px; }
+.section-intro h2 { margin-top: 11px; }
 .section-intro h2 { text-wrap: wrap; }
 .topic-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
 
@@ -310,16 +305,6 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
   background: var(--olive-light);
 }
 
-.contact::after {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  aspect-ratio: 258 / 270;
-  width: min(95%, 475px);
-  background: url("marca-dagua.png") center / contain no-repeat;
-  opacity: .13;
-}
-
 .about-art::after {
   content: "";
   align-self: stretch;
@@ -329,12 +314,10 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 }
 .about-art img { width: clamp(104px, 13vw, 175px); height: auto; }
 .about-content { padding: clamp(26px, 4vw, 57px); align-self: center; }
-.about-content h2 { max-width: 14ch; text-wrap: wrap; }
 .registration { margin-top: 12px; font-size: .94rem; font-weight: 700; }
 .about-content p:not(.eyebrow, .registration) { color: var(--ink-soft); margin-top: 16px; }
 
 .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px 70px; }
-.faq h2 { max-width: 13ch; text-wrap: wrap; }
 .faq-list { border-top: 1px solid var(--line); }
 .faq-list details { border-bottom: 1px solid var(--line); }
 
@@ -370,38 +353,30 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 .faq-list summary:hover { text-decoration: underline; text-underline-offset: 4px; }
 .faq-list details p { margin: -2px 30px 19px 0; color: var(--ink-soft); }
 
-.contact { position: relative; isolation: isolate; overflow: hidden; background: var(--brown); color: var(--cream); }
-.contact::after { z-index: -1; right: -125px; top: -50px; opacity: .095; }
-
-.contact-inner {
-  display: grid;
-  grid-template-columns: 1.15fr 1fr;
-  align-items: center;
-  gap: 25px 60px;
-  padding-block: clamp(48px, 6vw, 82px);
-}
-
-.contact h2 { text-wrap: wrap; }
-.contact-description { max-width: 40ch; margin-top: 14px; }
-.contact-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
 .site-footer {
-  position: fixed;
-  inset: auto 0 0;
-  z-index: 2;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   padding-bottom: env(safe-area-inset-bottom);
   background: var(--brown);
   color: var(--cream);
 }
 
+.site-footer::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -28px;
+  top: -45px;
+  width: 220px;
+  aspect-ratio: 258 / 270;
+  background: url("marca-dagua.png") center / contain no-repeat;
+  opacity: .095;
+  pointer-events: none;
+}
+
 .footer-inner {
-  min-height: 76px;
-  padding-block: 10px;
+  padding-block: 25px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -411,9 +386,8 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 .footer-brand { display: flex; align-items: center; gap: 13px; font-size: .89rem; font-weight: 700; line-height: 1.4; }
 .footer-brand img { width: 35px; height: auto; }
 .footer-registration { font-size: .8rem; font-weight: 600; }
-.footer-actions { display: flex; gap: 8px; }
+.footer-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .footer-actions .button { min-height: 44px; white-space: nowrap; padding: 8px 13px; }
-.mobile-registration { display: none; }
 
 @media (max-width: 1050px) {
   .container { width: calc(100% - 72px); }
@@ -440,10 +414,6 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 }
 
 @media (max-width: 760px) {
-  :root {
-    --header-space: 110px;
-    --footer-space: calc(70px + env(safe-area-inset-bottom));
-  }
   .header-inner {
     display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
@@ -451,11 +421,8 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
     padding-top: 12px;
   }
   .site-nav { grid-column: 1 / -1; grid-row: 2; margin-left: 0; justify-content: space-between; gap: 8px; }
-  .footer-inner { min-height: 64px; justify-content: center; }
-  .footer-brand { display: none; }
-  .footer-actions { justify-content: center; width: 100%; }
+  .footer-inner { flex-direction: column; align-items: flex-start; gap: 16px; }
   .footer-actions .button { gap: 7px; font-size: .86rem; }
-  .mobile-registration { display: block; padding-block: 13px; font-size: .81rem; color: var(--brown); }
 }
 
 @media (max-width: 650px) {
@@ -467,9 +434,8 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
   .practice-inner { grid-template-columns: 1fr 1fr; gap: 13px 12px; padding-block: 17px; }
   .practice-inner div + div { padding-left: 11px; }
   .practice-inner div:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
-  .about, .faq, .contact-inner { grid-template-columns: 1fr; }
+  .about, .faq { grid-template-columns: 1fr; }
   .about-art { min-height: 195px; }
-  .contact::after { right: -200px; top: 12px; }
 }
 
 @media (max-width: 380px) {
