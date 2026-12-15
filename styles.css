@@ -353,8 +353,8 @@ h3 { font-size: var(--card-title-size); line-height: 1.25; letter-spacing: -.025
 
 .about-facts { margin-top: 26px; border-top: 1px solid var(--line); }
 .about-facts div { display: grid; grid-template-columns: 104px 1fr; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
-.about-facts dt { grid-row: span 3; font-size: .88rem; font-weight: 700; }
-.about-facts dd { color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
+.about-facts dt { grid-row: 1; font-size: .88rem; font-weight: 700; }
+.about-facts dd { grid-column: 2; color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
 
 .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px 70px; }
 .faq-list { border-top: 1px solid var(--line); }
@@ -475,6 +475,7 @@ h3 { font-size: var(--card-title-size); line-height: 1.25; letter-spacing: -.025
   .about-art { min-height: 195px; }
   .about-facts div { grid-template-columns: 1fr; }
   .about-facts dt { grid-row: auto; }
+  .about-facts dd { grid-column: auto; }
   .topic-grid { grid-template-columns: 1fr; gap: 11px; }
   .topic-grid li { padding: 18px 18px 19px; }
   .topic-grid p { margin-top: 6px; }
