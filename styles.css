@@ -262,6 +262,7 @@ h3 { font-size: var(--card-title-size); line-height: 1.25; letter-spacing: -.025
 
 .section-space { padding-block: clamp(46px, 6.1vw, 86px); }
 .section-space + .section-space { border-top: 1px solid var(--line); }
+.hero + .topics { padding-top: clamp(20px, 2.6vw, 36px); }
 
 .about h2, .faq h2 { margin-top: 10px; }
 
