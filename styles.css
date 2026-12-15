@@ -18,6 +18,10 @@
   --line: color-mix(in srgb, var(--brown) 21%, var(--paper));
   --olive-wash: color-mix(in srgb, var(--olive-light) 17%, var(--paper));
   --font: "Hero Light", "Quicksand", "Century Gothic", sans-serif;
+  /* Escala única dos títulos: início, páginas internas e seções. */
+  --title-size: clamp(1.75rem, 1.2rem + 2.2vw, 2.75rem);
+  --section-title-size: clamp(1.45rem, 1.05rem + 1.6vw, 2.15rem);
+  --card-title-size: clamp(1.06rem, .95rem + .45vw, 1.28rem);
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -197,19 +201,19 @@ section[id] { scroll-margin-top: 1.75rem; }
 h1, h2, h3 { font-weight: 500; }
 
 h1 {
-  font-size: clamp(2.3rem, 3.6vw, 3.35rem);
-  letter-spacing: -.046em;
-  line-height: 1.05;
+  font-size: var(--title-size);
+  letter-spacing: -.04em;
+  line-height: 1.1;
 }
 
 h2 {
-  font-size: clamp(1.7rem, 3vw, 2.6rem);
-  letter-spacing: -.041em;
-  line-height: 1.12;
+  font-size: var(--section-title-size);
+  letter-spacing: -.035em;
+  line-height: 1.15;
   text-wrap: balance;
 }
 
-h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spacing: -.025em; }
+h3 { font-size: var(--card-title-size); line-height: 1.25; letter-spacing: -.025em; }
 
 .hero-description {
   max-width: 40ch;
@@ -260,7 +264,6 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 
 .page-intro { padding-block: clamp(36px, 5.8vw, 80px); }
 .page-intro h1, .about-page h1, .faq-page h1 {
-  font-size: clamp(1.95rem, 4vw, 3.1rem);
   margin-top: 10px;
 }
 .page-intro p:not(.eyebrow) { max-width: 57ch; margin-top: 16px; color: var(--ink-soft); }
@@ -318,6 +321,20 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 .about-content { padding: clamp(26px, 4vw, 57px); align-self: center; }
 .registration { margin-top: 12px; font-size: .94rem; font-weight: 700; }
 .about-content p:not(.eyebrow, .registration) { color: var(--ink-soft); margin-top: 16px; }
+
+.about-quote {
+  margin: 26px 0 0;
+  padding: 2px 0 2px 16px;
+  border-left: 2px solid var(--olive);
+  font-size: clamp(1.08rem, .98rem + .4vw, 1.25rem);
+  line-height: 1.45;
+  letter-spacing: -.01em;
+}
+
+.about-facts { margin-top: 26px; border-top: 1px solid var(--line); }
+.about-facts div { display: grid; grid-template-columns: 104px 1fr; gap: 4px 16px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.about-facts dt { grid-row: span 3; font-size: .88rem; font-weight: 700; }
+.about-facts dd { color: var(--ink-soft); font-size: .92rem; line-height: 1.5; }
 
 .faq { display: grid; grid-template-columns: .75fr 1.25fr; gap: 30px 70px; }
 .faq-list { border-top: 1px solid var(--line); }
@@ -394,7 +411,6 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
 @media (max-width: 1050px) {
   .container { width: calc(100% - 72px); }
   .hero { gap: 33px; }
-  h1 { font-size: clamp(2.15rem, 4.3vw, 3rem); }
   .hero-break { display: none; }
   .hero-content { max-width: 490px; }
 }
@@ -432,12 +448,13 @@ h3 { font-size: clamp(1.16rem, 1.75vw, 1.52rem); line-height: 1.25; letter-spaci
   .hero-content { padding-block: 0; }
   .hero-figure img { aspect-ratio: 1.35; object-position: center 75%; }
   .hero-label { margin-bottom: 13px; }
-  h1 { font-size: clamp(1.95rem, 7vw, 2.6rem); }
   .practice-inner { grid-template-columns: 1fr 1fr; gap: 13px 12px; padding-block: 17px; }
   .practice-inner div + div { padding-left: 11px; }
   .practice-inner div:last-child { grid-column: 1 / -1; border-left: 0; border-top: 1px solid var(--line); padding: 10px 0 0; }
   .about, .faq { grid-template-columns: 1fr; }
   .about-art { min-height: 195px; }
+  .about-facts div { grid-template-columns: 1fr; }
+  .about-facts dt { grid-row: auto; }
 }
 
 @media (max-width: 380px) {
